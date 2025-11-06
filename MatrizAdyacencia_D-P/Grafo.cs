@@ -172,39 +172,40 @@ namespace MatrizAdyacencia_D_P
                 if (!dirigido) matriz[j, i] = 0;
                 Console.WriteLine("Arista eliminada");
             }
-            public void RemoveNodo(int index)
+        public void RemoveNodo(char src)
+        {
+            int s = ObtenerIndice(src);
+            if (s < 0 || s >= nodos.Count)
             {
-                if (index < 0 || index >= nodos.Count)
-                {
-                    Console.WriteLine("Índice inválido");
-                    return;
-                }
-
-                // Eliminar el nodo de la lista
-                nodos.RemoveAt(index);
-
-                int size = matriz.GetLength(0);
-                int[,] nuevaMatriz = new int[size - 1, size - 1];
-
-                // Copiar todas las filas y columnas excepto la que se elimina
-                int filaNueva = 0;
-                for (int i = 0; i < size; i++)
-                {
-                    if (i == index) continue; // saltar la fila eliminada
-                    int colNueva = 0;
-                    for (int j = 0; j < size; j++)
-                    {
-                        if (j == index) continue; // saltar la columna eliminada
-                        nuevaMatriz[filaNueva, colNueva] = matriz[i, j];
-                        colNueva++;
-                    }
-                    filaNueva++;
-                }
-
-                // Reemplazar la matriz antigua
-                matriz = nuevaMatriz;
+                Console.WriteLine("Índice inválido");
+                return;
             }
-            private int ObtenerIndice(char id)
+
+            // Eliminar el nodo de la lista
+            nodos.RemoveAt(s);
+
+            int size = matriz.GetLength(0);
+            int[,] nuevaMatriz = new int[size - 1, size - 1];
+
+            // Copiar todas las filas y columnas excepto la que se elimina
+            int filaNueva = 0;
+            for (int i = 0; i < size; i++)
+            {
+                if (i == s) continue; // saltar la fila eliminada
+                int colNueva = 0;
+                for (int j = 0; j < size; j++)
+                {
+                    if (j == s) continue; // saltar la columna eliminada
+                    nuevaMatriz[filaNueva, colNueva] = matriz[i, j];
+                    colNueva++;
+                }
+                filaNueva++;
+            }
+
+            // Reemplazar la matriz antigua
+            matriz = nuevaMatriz;
+        }
+        private int ObtenerIndice(char id)
             {
                 for (int i = 0; i < nodos.Count; i++)
                 {
