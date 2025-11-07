@@ -61,7 +61,7 @@ namespace MatrizAdyacencia_D_P
                         break;
                     case 5:
                         Console.WriteLine("Matriz de Adyacencia:\n");
-                        grafo.Print();
+                        Console.WriteLine(grafo.Print());
                         Console.ReadKey();
                         Console.Clear();
                         break;
